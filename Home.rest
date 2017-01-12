@@ -1,0 +1,16 @@
+Welcome to the delphi-argparse wiki!
+
+.. code-block:: pascal
+
+  var
+    Parser: TArgumentParser;
+    ParseResult: TParseResult;
+  begin
+    Parser := TArgumentParser.Create;
+    Parser.AddArgument('--foo', saBool);  // --foo
+    Parser.AddArgument('--bar', saStore);  // --bar bar_value
+    ParseResult := Parser.ParseArgs;  // if omitted, ParamStr is used.
+    // ParseResult := Parser.ParseArgs(ListOfString);
+    ParseResult.HasArgument('foo');  // It returns Boolean.
+    ParseResult.GetValue('bar');  // It returns String.
+  end;
